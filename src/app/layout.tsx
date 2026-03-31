@@ -16,12 +16,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Developer Portfolio | Your Name",
+  title: "Aditya Varshney | Developer Portfolio",
   description: "Full-stack developer specializing in building exceptional digital experiences. Explore my projects, skills, and get in touch.",
-  keywords: ["developer", "portfolio", "full-stack", "react", "next.js", "web development"],
-  authors: [{ name: "Your Name" }],
+  keywords: ["developer", "portfolio", "full-stack", "react", "next.js", "web development", "Aditya Varshney"],
+  authors: [{ name: "Aditya Varshney" }],
   openGraph: {
-    title: "Developer Portfolio | Your Name",
+    title: "Aditya Varshney | Developer Portfolio",
     description: "Full-stack developer specializing in building exceptional digital experiences.",
     type: "website",
   },
