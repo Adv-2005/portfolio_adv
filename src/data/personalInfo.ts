@@ -8,12 +8,12 @@ export const personalInfo = {
   email: "adivarshney.1008@gmail.com",
   location: "Bengaluru, India",
   availability: "Open to opportunities",
-  resumeUrl: "./Resume Aditya Varshney.pdf",
+  resumeUrl: "https://drive.google.com/file/d/1eqnByQQnHGkciyndHej0aK_GN-KMcNEb/view?usp=sharing",
   
   social: {
     github: "https://github.com/Adv-2005",
     linkedin: "https://linkedin.com/in/adivarshney/",
-    twitter: "https://twitter.com/yourusername",
+    twitter: "https://x.com/adivarshney_",
   },
   
   stats: [

@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import Image from "next/image";
 import AnimatedCounter from "./AnimatedCounter";
 import { personalInfo } from "@/data/personalInfo";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
@@ -39,28 +40,27 @@ export default function About() {
               <div className="relative w-full aspect-square max-w-md mx-auto">
                 {/* Decorative elements */}
                 <div className="absolute inset-0 border-2 border-accent rounded-2xl translate-x-4 translate-y-4" />
-                <div className="absolute inset-0 bg-gradient-to-br from-zinc-100 to-zinc-200 rounded-2xl overflow-hidden">
-                  {/* Placeholder for profile image */}
-                  <div className="absolute inset-0 flex items-center justify-center text-zinc-400">
-                    <div className="text-center">
-                      <div className="w-32 h-32 mx-auto mb-4 bg-zinc-300 rounded-full flex items-center justify-center">
-                        <span className="text-4xl">👨‍💻</span>
-                      </div>
-                      <p className="text-sm">Add your photo here</p>
-                      <p className="text-xs text-zinc-400">/public/images/profile.jpg</p>
-                    </div>
-                  </div>
+                <div className="absolute inset-0 bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900 rounded-2xl overflow-hidden">
+                  {/* Profile Image */}
+                  <Image
+                    src="/images/profile.jpg"
+                    alt={personalInfo.name}
+                    fill
+                    className="object-cover"
+                    priority
+                    sizes="(max-width: 768px) 100vw, 448px"
+                  />
                 </div>
                 
                 {/* Floating badge */}
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 3, repeat: Infinity }}
-                  className="absolute -bottom-4 -right-4 bg-white shadow-lg rounded-xl p-4"
+                  className="absolute -bottom-4 -right-4 bg-white dark:bg-zinc-800 shadow-lg rounded-xl p-4"
                 >
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-sm font-medium">{personalInfo.availability}</span>
+                    <span className="text-sm font-medium text-zinc-800 dark:text-zinc-200">{personalInfo.availability}</span>
                   </div>
                 </motion.div>
               </div>
