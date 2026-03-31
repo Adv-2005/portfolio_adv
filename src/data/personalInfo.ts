@@ -15,11 +15,4 @@ export const personalInfo = {
     linkedin: "https://linkedin.com/in/adivarshney/",
     twitter: "https://x.com/adivarshney_",
   },
-  
-  stats: [
-    { label: "Years Experience", value: "Fresher" },
-    { label: "Projects Completed", value: "10+" },
-    { label: "Technologies", value: "15+" },
-    { label: "Clients Satisfied", value: "10+" },
-  ],
 };

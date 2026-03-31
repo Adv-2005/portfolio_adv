@@ -17,9 +17,12 @@ const ThreeBackground = dynamic(() => import("./ThreeBackground"), {
 
 const roles = [
   "Full-Stack Developer",
-  "UI/UX Enthusiast",
+  "Software Engineer",
   "Problem Solver",
   "Open Source Contributor",
+  "Machine Learning Enthusiast",
+  "Applied AI Engineer",
+  "Constant Learner"
 ];
 
 export default function Hero() {
@@ -30,113 +33,121 @@ export default function Hero() {
     >
       <ThreeBackground />
 
-      <div className="container mx-auto px-6 py-20 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Greeting */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-accent font-mono text-sm md:text-base mb-4"
-          >
-            👋 Hello, I&apos;m
-          </motion.p>
-
-          {/* Name */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4"
-          >
-            <span className="gradient-text">{personalInfo.name}</span>
-          </motion.h1>
-
-          {/* Typewriter Effect */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-xl md:text-2xl lg:text-3xl text-zinc-600 dark:text-zinc-400 mb-6 h-10"
-          >
-            <TypewriterEffect words={roles} className="font-medium" />
-          </motion.div>
-
-          {/* Description */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-zinc-500 dark:text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed"
-          >
-            {personalInfo.tagline}. I craft modern web experiences with clean code
-            and thoughtful design.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-          >
-            <motion.a
-              href="#projects"
-              className="px-8 py-3 bg-primary dark:bg-secondary text-white dark:text-primary font-medium rounded-lg hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+      <div className="container mx-auto px-4 md:px-6 py-20 relative z-10">
+        {/* Glass Card Container */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="max-w-4xl mx-auto backdrop-blur-xl bg-white/30 dark:bg-zinc-900/40 border border-white/20 dark:border-zinc-700/30 rounded-3xl p-8 md:p-12 shadow-2xl"
+        >
+          <div className="text-center">
+            {/* Greeting */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="text-accent font-mono text-sm md:text-base mb-4"
             >
-              View My Work
-            </motion.a>
-            <motion.a
-              href="#contact"
-              className="px-8 py-3 border-2 border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium rounded-lg hover:border-accent hover:text-accent transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Get In Touch
-            </motion.a>
-          </motion.div>
+              👋 Hello, I&apos;m
+            </motion.p>
 
-          {/* Social Links */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="flex items-center justify-center gap-6"
-          >
-            <motion.a
-              href={personalInfo.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-primary dark:hover:text-secondary transition-colors"
-              whileHover={{ scale: 1.2, y: -2 }}
-              aria-label="GitHub"
+            {/* Name */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4"
             >
-              <FaGithub size={24} />
-            </motion.a>
-            <motion.a
-              href={personalInfo.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-[#0077B5] transition-colors"
-              whileHover={{ scale: 1.2, y: -2 }}
-              aria-label="LinkedIn"
+              <span className="gradient-text">{personalInfo.name}</span>
+            </motion.h1>
+
+            {/* Typewriter Effect */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="text-xl md:text-2xl lg:text-3xl text-zinc-600 dark:text-zinc-300 mb-6 h-10"
             >
-              <FaLinkedin size={24} />
-            </motion.a>
-            <motion.a
-              href={personalInfo.social.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-[#1DA1F2] transition-colors"
-              whileHover={{ scale: 1.2, y: -2 }}
-              aria-label="Twitter"
+              <TypewriterEffect words={roles} className="font-medium" />
+            </motion.div>
+
+            {/* Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              className="text-zinc-600 dark:text-zinc-300 text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed"
             >
-              <FaTwitter size={24} />
-            </motion.a>
-          </motion.div>
-        </div>
+              {personalInfo.tagline}. I craft modern web experiences with clean code
+              and thoughtful design.
+            </motion.p>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8"
+            >
+              <motion.a
+                href="#projects"
+                className="px-8 py-3 bg-primary dark:bg-secondary text-white dark:text-primary font-medium rounded-lg hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                View My Work
+              </motion.a>
+              <motion.a
+                href="#contact"
+                className="px-8 py-3 border-2 border-zinc-400/50 dark:border-zinc-500/50 text-zinc-700 dark:text-zinc-200 font-medium rounded-lg hover:border-accent hover:text-accent backdrop-blur-sm transition-colors"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                Get In Touch
+              </motion.a>
+            </motion.div>
+
+            {/* Social Links */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.7 }}
+              className="flex items-center justify-center gap-6"
+            >
+              <motion.a
+                href={personalInfo.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-500 dark:text-zinc-400 hover:text-primary dark:hover:text-secondary transition-colors"
+                whileHover={{ scale: 1.2, y: -2 }}
+                aria-label="GitHub"
+              >
+                <FaGithub size={24} />
+              </motion.a>
+              <motion.a
+                href={personalInfo.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-500 dark:text-zinc-400 hover:text-[#0077B5] transition-colors"
+                whileHover={{ scale: 1.2, y: -2 }}
+                aria-label="LinkedIn"
+              >
+                <FaLinkedin size={24} />
+              </motion.a>
+              <motion.a
+                href={personalInfo.social.twitter}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-500 dark:text-zinc-400 hover:text-[#1DA1F2] transition-colors"
+                whileHover={{ scale: 1.2, y: -2 }}
+                aria-label="Twitter"
+              >
+                <FaTwitter size={24} />
+              </motion.a>
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
 
       {/* Scroll Indicator */}
