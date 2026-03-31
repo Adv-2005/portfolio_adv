@@ -63,13 +63,12 @@ export default function ProjectCard({ project, index, onClick }: ProjectCardProp
 
       {/* Image */}
       <div className="relative h-48 md:h-56 bg-gradient-to-br from-zinc-200 to-zinc-300 dark:from-zinc-700 dark:to-zinc-800 overflow-hidden">
-        {/* Placeholder for project image */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center text-zinc-400">
-            <span className="text-4xl">🖼️</span>
-            <p className="text-xs mt-2">{project.image}</p>
-          </div>
-        </div>
+        {/* Project Image */}
+        <img
+          src={project.image}
+          alt={project.title}
+          className="w-full h-full object-cover"
+        />
         
         {/* Overlay on hover */}
         <div className="absolute inset-0 bg-primary/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">

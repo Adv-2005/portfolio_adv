@@ -17,14 +17,14 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
   return (
     <AnimatePresence>
       {isOpen && (
-        <>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
           />
 
           {/* Modal */}
@@ -33,7 +33,8 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: "spring", damping: 25 }}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl max-h-[90vh] overflow-auto bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl z-50"
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-auto bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
             <button
@@ -46,16 +47,16 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
             {/* Image */}
             <div className="relative h-64 bg-gradient-to-br from-zinc-200 to-zinc-300 dark:from-zinc-700 dark:to-zinc-800">
               {project.featured && (
-                <span className="absolute top-4 left-4 px-3 py-1 bg-accent text-white text-xs font-medium rounded-full">
+                <span className="absolute top-4 left-4 px-3 py-1 bg-accent text-white text-xs font-medium rounded-full z-10">
                   Featured
                 </span>
               )}
-              <div className="absolute inset-0 flex items-center justify-center text-zinc-400">
-                <div className="text-center">
-                  <span className="text-6xl">🖼️</span>
-                  <p className="text-sm mt-2">{project.image}</p>
-                </div>
-              </div>
+              {/* Project Image */}
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover"
+              />
             </div>
 
             {/* Content */}
@@ -110,7 +111,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
               </div>
             </div>
           </motion.div>
-        </>
+        </div>
       )}
     </AnimatePresence>
   );

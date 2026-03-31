@@ -13,78 +13,86 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "project-1",
-    title: "E-Commerce Platform",
-    description: "A full-featured e-commerce platform with real-time inventory management and payment processing.",
-    longDescription: `Built a comprehensive e-commerce solution featuring user authentication, 
-      product catalog management, shopping cart functionality, and secure payment processing 
-      with Stripe. The platform includes an admin dashboard for inventory management and 
-      order tracking.`,
+    title: "DocuGenAI",
+    description: "AI-powered documentation system that semantically analyzes codebases, Git history, and PRs to auto generate onboarding, architecture, and API docs.",
+    longDescription: `• Designed a production grade, scalable pipeline using Firebase, serverless jobs, webhooks, and CI/CD-based
+documentation updates.
+\n • Implemented NLP-driven semantic analysis using embedding-based techniques and automated the documentation
+update pipeline on every merge, reducing documentation generation time by 50% and improving accuracy
+\n • Added automated testing for documentation generation modules using unit tests, mocked GitHub events to validate
+doc outputs across edge cases (large repos, empty commits, PR conflicts).
+\n • Built validation checks for generated docs to ensure consistency and reduce hallucinated/incorrect sections.
+\n • Benchmarked real world impact by simulating users to measure onboarding time reduction, documentation
+coverage, and estimated cost savings.`,
     image: "/images/project-1.jpg",
-    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe"],
-    liveUrl: "https://example.com",
-    githubUrl: "https://github.com/yourusername/project",
+    tags: ["Next.js", "TypeScript", "Webhooks", "Firestore"],
+    liveUrl: "https://ai-docgen-sable.vercel.app/",
+    githubUrl: "https://github.com/Adv-2005/ai-docgen",
     featured: true,
   },
   {
     id: "project-2",
-    title: "Task Management App",
-    description: "A collaborative task management application with real-time updates and team features.",
-    longDescription: `Developed a real-time collaborative task management application using 
-      WebSocket technology. Features include drag-and-drop task organization, team collaboration, 
-      file attachments, and progress tracking with analytics dashboard.`,
+    title: "WanderLust",
+    description: " a fullstack lodging rental platform using the MVC pattern with Node.js, Express.js, and MongoDB,enabling users to perform full CRUD operations with RESTful APIs on property listings and reviews.",
+    longDescription: `• Engineered a user authentication system, implementing session management and protected routes to ensure data
+privacy and application security
+\n • Integrated third party APIs, including Cloudinary for cloud-based image storage and Mapbox for interactive
+property mapping, enhancing the platform’s functionality and user experience.
+\n • Wrote API test cases for core routes (listings/reviews/auth) to validate CRUD correctness, auth protection, and
+error responses (invalid ID, missing fields, unauthorized access).`,
     image: "/images/project-2.jpg",
-    tags: ["React", "Node.js", "Socket.io", "MongoDB", "Redux"],
-    liveUrl: "https://example.com",
-    githubUrl: "https://github.com/yourusername/project",
+    tags: ["JavaScript", "Node.js", "Express.Js", "MongoDB"],
+    liveUrl: "https://wanderlust-taue.onrender.com/listings",
+    githubUrl: "https://github.com/Adv-2005/WanderLust",
     featured: true,
   },
   {
     id: "project-3",
-    title: "AI Content Generator",
-    description: "An AI-powered content generation tool for marketing teams and content creators.",
-    longDescription: `Created an AI-powered content generation platform that helps marketing 
-      teams create blog posts, social media content, and ad copy. Integrates with OpenAI's 
-      GPT API and includes content scheduling and analytics features.`,
+    title: "Sales Data Analysis",
+    description: "A production-quality Python data analysis project demonstrating end-to-end skills: data cleaning - EDA - visualisation - business insights.",
+    longDescription: `• Cleaned and transformed raw sales dataset (10k+ records). 
+    • Performed exploratory data analysis to identify trends and patterns.
+    • Built visualizations to communicate insights. 
+    • Derived business recommendations from data.`,
     image: "/images/project-3.jpg",
-    tags: ["Python", "FastAPI", "React", "OpenAI", "Redis"],
+    tags: ["Python", "Pandas", "MatPlotLib"],
     liveUrl: "https://example.com",
-    githubUrl: "https://github.com/yourusername/project",
+    githubUrl: "https://github.com/Adv-2005/sales_data_analysis",
     featured: true,
   },
   {
     id: "project-4",
-    title: "Finance Dashboard",
-    description: "A personal finance dashboard with data visualization and budget tracking.",
-    longDescription: `Built a comprehensive personal finance dashboard featuring expense 
-      tracking, budget management, and interactive data visualizations. Includes bank 
-      account integration via Plaid API and automated categorization of transactions.`,
+    title: "Nimbus",
+    description: "A Weather App designed with React.",
+    longDescription: `• Live Weather Search: Get real-time weather updates by city name using OpenWeatherMap API.
+  • Glassmorphic UI: Sleek, semi-transparent cards and input fields with blur effects.
+  • Responsive Design: Fully optimized for mobile, tablet, and desktop`,
     image: "/images/project-4.jpg",
-    tags: ["Next.js", "D3.js", "Plaid API", "PostgreSQL", "Tailwind"],
-    githubUrl: "https://github.com/yourusername/project",
+    tags: ["React.js"],
+    githubUrl: "https://github.com/Adv-2005/react-weather",
     featured: false,
   },
   {
     id: "project-5",
-    title: "Social Media Analytics",
-    description: "A social media analytics platform for tracking engagement and growth metrics.",
-    longDescription: `Developed a social media analytics tool that aggregates data from 
-      multiple platforms to provide insights on engagement, follower growth, and content 
-      performance. Features automated reporting and competitor analysis.`,
+    title: "Taskify",
+    description: "A To-do App made with React.",
+    longDescription: `• Full CRUD functionality for tasks
+ • Persistent data using browser local storage
+ • Responsive, real-time UI with React`,
     image: "/images/project-5.jpg",
-    tags: ["React", "Python", "FastAPI", "Chart.js", "AWS"],
-    liveUrl: "https://example.com",
+    tags: ["React.js"],
+    githubUrl: "https://github.com/Adv-2005/react-todo",
     featured: false,
   },
   {
     id: "project-6",
-    title: "Real-time Chat App",
-    description: "A modern real-time chat application with file sharing and video calls.",
-    longDescription: `Created a feature-rich chat application with real-time messaging, 
-      file sharing, voice messages, and WebRTC-based video calling. Includes end-to-end 
-      encryption and message search functionality.`,
+    title: "Etch-A-Sketch",
+    description: "Canvas Coloring",
+    longDescription: `Just a Fun learning Project`,
     image: "/images/project-6.jpg",
-    tags: ["React", "WebRTC", "Socket.io", "Node.js", "MongoDB"],
-    githubUrl: "https://github.com/yourusername/project",
+    tags: ["HTML", "CSS", "JavaScript"],
+    liveUrl: "https://adv-2005.github.io/etch-a-sketch/",
     featured: false,
   },
+  
 ];
